@@ -26,6 +26,7 @@ Then go to http://localhost:8000.
 | Text, jobs, contact details | `index.html` |
 | Fighters, quiz questions, tech stack | the lists at the top of the script in `index.html` |
 | Pictures | `img/` |
+| Demo videos | `video/`, and their covers `img/p-*.webp` |
 | Beat, scratches and sound effects | `audio/` |
 
 Every push to `main` updates the live site after a minute or two.
