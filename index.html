@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jiro Altamera portfolio</title>
+<meta name="description" content="Jeroenel “Jiro” Altamera, 4th-year IT student in Ligao City, Albay. Mobile apps, online stores and games. Available for a 486-hour internship from January 4, 2027.">
+<link rel="canonical" href="https://jeroenel-stack.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jeroenel-stack.github.io/">
+<meta property="og:title" content="Jiro Altamera portfolio">
+<meta property="og:description" content="Mobile apps, online stores and games. Scratch the record, pick a fighter, beat the punch clock.">
+<meta property="og:image" content="https://jeroenel-stack.github.io/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Jiro cast in raw concrete, with a saw-blade record as the letter O">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/crisis.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Concrete, bone, blood, black. Cyan only appears in a glitch or on something live. One fixed look in both themes. */
+@font-face{font-family:Crisis;src:url(fonts/crisis.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Stamp;src:url(fonts/vt323.woff2) format("woff2");font-display:swap}
+:root{color-scheme:only light;--blood:#b01214;--bone:#dedad1;--cyan:#00e0ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{margin:0;background:#8b8984;color:#000;font:400 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%;height:auto}a{color:inherit}
+:focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
+.s{position:relative;overflow:clip;padding:clamp(52px,7vw,112px) max(5vw,20px)}
+.in{position:relative;z-index:1;max-width:1240px;margin:0 auto}
+.big{position:relative;font:400 clamp(44px,10.6vw,156px)/.88 Crisis,Impact,sans-serif;letter-spacing:-.01em;font-variation-settings:"YEAR" 1979;transition:font-variation-settings .7s cubic-bezier(.2,.8,.2,1)}
+.big.rot{font-variation-settings:"YEAR" 2032}
+.lead{font-size:clamp(18px,1.7vw,23px);line-height:1.42;max-width:56ch;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 20px;border:4px solid #000;border-radius:0;background:var(--bone);color:#000;font:800 18px/1.1 Archivo,Arial,sans-serif;font-stretch:86%;text-decoration:none;cursor:pointer}
+.btn:hover{background:#000;color:var(--bone)}.btn:active{transform:translate(3px,3px)}
+.btn.red{background:var(--blood);color:#fff}.btn.red:hover{background:#000}
+.tags{margin-top:18px;font-weight:700;font-stretch:84%}
+/* blood that lands on the page */
+.gore{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.splat{position:absolute;max-width:none;transform:translate(-50%,-50%) rotate(var(--r)) scaleX(var(--f));animation:splat .15s steps(3) both,dry 2.6s 7s ease-in forwards}
+.run{position:absolute;width:var(--w);height:var(--h);overflow:hidden;animation:dry 2.6s 8s ease-in forwards}
+.run::before{content:"";position:absolute;inset:0;background:url(img/run.webp) bottom/100% auto no-repeat;animation:run var(--t) cubic-bezier(.25,.6,.35,1) both}
+@keyframes splat{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(calc(var(--f)*.25),.25)}}
+@keyframes run{from{transform:translateY(-100%)}}
+@keyframes dry{to{opacity:0}}
+.drip::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(84px,11vw,164px);background:url(img/drip.webp) 0 0/auto 100% repeat-x;z-index:2;pointer-events:none}
+.drip.b::before{background-image:url(img/drip2.webp)}
+/* glitch */
+.gl::before,.gl::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;opacity:0;pointer-events:none}
+.gl.on{animation:gs .34s steps(1)}
+.gl.on::before{color:var(--cyan);animation:g1 .34s steps(1)}.gl.on::after{color:#ff1f34;animation:g2 .34s steps(1)}
+@keyframes gs{0%{transform:translateX(.03em)}30%{transform:translateX(-.05em) skewX(-6deg)}60%{transform:translateX(.02em)}}
+@keyframes g1{0%{opacity:1;clip-path:inset(8% 0 64% 0);transform:translateX(-.09em)}28%{opacity:1;clip-path:inset(56% 0 12% 0);transform:translateX(.12em)}56%{opacity:1;clip-path:inset(34% 0 44% 0);transform:translateX(-.16em)}84%{opacity:0}}
+@keyframes g2{0%{opacity:1;clip-path:inset(62% 0 6% 0);transform:translateX(.10em)}28%{opacity:1;clip-path:inset(20% 0 58% 0);transform:translateX(-.08em)}56%{opacity:1;clip-path:inset(72% 0 10% 0);transform:translateX(.18em)}84%{opacity:0}}
+.clean .gory,.clean .gore,.clean .drip::before,html:not(.clean) .tame{display:none!important}
+@media(hover:hover){html:not(.clean) .s:not(.vigor){cursor:crosshair}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hud{position:sticky;top:0;z-index:50;display:flex;align-items:stretch;height:54px;background:#000;color:var(--bone);font-weight:700;font-stretch:84%}
+.hud a,.hud button{display:flex;align-items:center;padding:0 15px;color:inherit;background:none;border:0;border-radius:0;font:inherit;font-stretch:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.hud a:hover,.hud button:hover{background:var(--bone);color:#000}
+.hud .me{font:400 25px/1 Crisis,Impact,sans-serif}
+.hud nav{display:flex}.hud .tools{display:flex;margin-left:auto}
+.hud button{border-left:3px solid #2c2b29}.hud button b{margin-left:6px}
+#snd[aria-pressed=true]{color:#000;background:var(--cyan)}
+#line{position:absolute;left:0;bottom:-6px;height:6px;width:100%;background:var(--blood);transform-origin:0 0;transform:scaleX(0);pointer-events:none}
+#cupbox{position:fixed;z-index:49;top:54px;right:0;width:min(380px,100vw);background:#000;color:var(--bone);padding:20px 22px 24px;border:solid var(--bone);border-width:0 0 4px 4px}
+#cupbox li{display:grid;grid-template-columns:30px 1fr;gap:0 12px;padding:10px 0;border-top:2px solid #2c2b29;line-height:1.35}
+#cupbox i{grid-row:span 2;width:28px;height:28px;border:4px solid #6d6a64;margin-top:3px}
+#cupbox .got i{background:var(--blood);border-color:var(--bone)}#cupbox span{color:#aaa69d;font-size:15px}
+@media(max-width:760px){.hud nav{display:none}.hud{font-size:15px;font-stretch:72%}.hud a,.hud button{padding:0 11px}.hud .me{font-size:21px}}
+</style>
+<header class="hud">
+  <a class="me" href="#top">Jiro</a>
+  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#work">Work</a><a href="#stack">Stack</a><a class="gory" href="#boss">Boss</a><a href="#contact">Contact</a></nav>
+  <div class="tools">
+    <button class="gory" id="cups" aria-expanded="false" aria-controls="cupbox">Trophies<b id="cupn">0/6</b></button>
+    <button id="blood" aria-pressed="true">Blood on</button>
+    <button id="snd" aria-pressed="false">Sound off</button>
+  </div>
+  <i id="line"></i>
+</header>
+<div id="cupbox" class="gory" hidden><h2 style="font:400 24px/1.1 Crisis,Impact,sans-serif;margin-bottom:12px">Trophies</h2><ol id="cuplist"></ol></div>
+
+<main>
+<style>
+.hero{position:relative;background:#77756f}
+.wall{position:relative;aspect-ratio:2400/1270;overflow:hidden;background:#7b7974}
+.wall picture img,.wall canvas{position:absolute;inset:0;width:100%;height:100%}
+.wall canvas{pointer-events:none}
+.deck{position:absolute;left:62%;top:2.205%;width:35.333%;aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.deck.hold{cursor:grabbing}.deck img{width:100%;height:100%;will-change:transform;pointer-events:none}
+.shine{position:absolute;inset:4.8%;border-radius:50%;pointer-events:none;background:conic-gradient(from -52deg,#fff0 0 4%,#ffffff5c 9%,#fff0 16% 42%,#ffffff26 50%,#fff0 58% 70%,#ffffff1c 76%,#fff0 84%);-webkit-mask:radial-gradient(closest-side,#0000 35.5%,#000 36.5%);mask:radial-gradient(closest-side,#0000 35.5%,#000 36.5%)}
+.pin{position:absolute;left:48.6%;top:48.6%;width:2.8%;height:2.8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8d8d8d 45%,#222);pointer-events:none}
+.arm{position:absolute;max-width:none;left:80.92%;top:-17.76%;width:26.83%;transform-origin:91.43% 4.17%;transform:rotate(-17deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.playing .arm,.held .arm{transform:rotate(0)}
+.clean .shine{inset:1.6%}
+.plate{position:relative;z-index:4;background:#000;color:var(--bone);padding:26px max(5vw,20px) 32px}
+.plate h1{font:900 clamp(34px,4vw,56px)/.95 Archivo,Arial,sans-serif;font-stretch:74%;letter-spacing:-.01em}
+.plate p{font-size:clamp(17px,1.35vw,20px);line-height:1.42;margin-top:12px;max-width:50ch}
+.plate div{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.plate .btn{border-color:var(--bone)}.plate .btn.red{border-color:var(--blood)}.plate .btn:not(.red){background:#000;color:var(--bone)}.plate .btn:hover{background:var(--bone);color:#000;border-color:var(--bone)}
+@media(min-width:1100px){.hero{padding-bottom:max(44px,calc(276px - 18vw));background:var(--blood)}.plate{position:absolute;left:0;bottom:0;width:min(760px,60%);padding:28px 36px 32px 5vw}}
+/* short, wide windows: a wider wall, so the name, the text and the buttons all fit the first screen */
+@media(min-width:1100px) and (min-aspect-ratio:17/10){.wall{aspect-ratio:3000/1270}.deck{left:49.6%;width:28.267%}.arm{left:64.33%;top:-23.31%;width:23.333%}.hero{padding-bottom:max(24px,calc(222px - 14.6vw))}.plate{width:min(900px,64%);padding-block:22px 24px}.plate h1{font-size:clamp(36px,3.2vw,56px)}.plate p{max-width:none;font-size:17px;margin-top:8px}.plate div{margin-top:16px}}
+@media(max-width:640px){.wall{aspect-ratio:1080/1190}.deck{left:41.296%;top:31.092%;width:64.074%}.arm{left:74.17%;top:14.86%;width:47.96%}}
+</style>
+<section class="hero" id="top">
+  <div class="wall" id="wall">
+    <picture><source media="(max-width:640px)" srcset="img/wall_p.webp"><source media="(min-width:1100px) and (min-aspect-ratio:17/10)" srcset="img/wall_w.webp"><img id="wallimg" src="img/wall.webp" width="2400" height="1270" fetchpriority="high" alt="The name Jiro cast in raw concrete. The letter O is a record."></picture>
+    <canvas id="gorec" class="gory"></canvas><canvas id="tear"></canvas>
+    <div class="deck" id="deck" tabindex="0" role="slider" aria-label="Record. Drag it to scratch, or press the left and right arrow keys" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><img id="disc" src="img/disc.webp" alt="" draggable="false"><i class="shine"></i><i class="pin"></i></div>
+    <canvas id="sprayc" class="gory"></canvas>
+    <img class="arm gory" src="img/arm.webp" alt="" draggable="false">
+  </div>
+  <div class="plate">
+    <h1>Jeroenel “Jiro” Altamera</h1>
+    <p>4th-year IT student in Ligao City, Albay. I build mobile apps, online stores and games, and I need a <span style="white-space:nowrap">486-hour</span> internship starting <span style="white-space:nowrap">January 4, 2027.</span></p>
+    <div><button class="btn red" id="play">Play the beat</button><a class="btn" href="#projects">See the projects</a><a class="btn" href="#contact">Hire me</a></div>
+  </div>
+</section>
+
+<style>
+.card{background:var(--blood);color:var(--bone)}
+.bouts{margin-top:clamp(28px,4vw,56px);border-bottom:6px solid #000}
+.bouts a{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px clamp(12px,2vw,28px);align-items:center;padding:clamp(12px,1.5vw,22px) 0;border-top:6px solid #000;text-decoration:none;transition:padding .12s}
+.bouts b{font:900 clamp(34px,6.2vw,86px)/.86 Archivo,Impact,sans-serif;font-stretch:62%;letter-spacing:-.012em;text-transform:uppercase}
+.bouts b+i+b{text-align:right}
+.bouts i{font:400 clamp(15px,1.8vw,26px)/1 Crisis,Impact,sans-serif;background:#000;padding:.42em .5em .5em}
+.bouts small{grid-column:1/-1;font:600 16px/1.35 Archivo,Arial,sans-serif}
+.bouts a:hover,.bouts a:focus-visible{background:#000;padding-inline:18px}.bouts a:hover i{background:var(--bone);color:#000}
+@media(max-width:640px){.bouts a{grid-template-columns:auto minmax(0,1fr)}.bouts b:first-child{grid-column:1/-1}.bouts b+i+b{text-align:left}}
+</style>
+<section class="s card" id="projects" data-round="round1">
+  <div class="in">
+    <h2 class="big gl rot" data-t="Round 1">Round 1</h2>
+    <p class="lead">Projects. Six bouts on the card. Pick one, or keep scrolling and watch them all.</p>
+    <ol class="bouts">
+      <li><a href="#vigor"><b>Vigor</b><i>main event</i><b><span class="gory">No blood allowed</span><span class="tame">Unopposed</span></b><small>Mental health tracking app, staff dashboard and AI models. My capstone.</small></a></li>
+      <li><a href="#suntukan"><b>Suntukan</b><i>vs</i><b>Your friends</b><small>3D fighting game in Unreal Engine</small></a></li>
+      <li><a href="#driving"><b>Driving game</b><i>vs</i><b>The cops</b><small>Night racing in Unreal Engine</small></a></li>
+      <li><a href="#itquest"><b>ITQuest</b><i>vs</i><b>Hard math</b><small>Learning game for Android, in Flutter</small></a></li>
+      <li><a href="#talkshirt"><b>TalkShirt</b><i>vs</i><b>Overselling</b><small>Online store, inventory and point of sale in one Laravel app</small></a></li>
+      <li><a href="#kjr"><b>KJR</b><i>vs</i><b>Finals</b><small>Online store in Laravel. My final project.</small></a></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.vigor{background:#fffcf3;color:#3d2b23;border-top:16px solid #000;border-bottom:16px solid #000;cursor:auto}
+.sign{display:inline-block;background:#82c784;color:#0f260f;border-radius:999px;padding:9px 20px;font-weight:700;margin-bottom:22px}
+.vgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.vigor dl{display:grid;gap:14px;margin-top:26px}.vigor dt{font-weight:800;font-size:19px}.vigor dd{max-width:58ch}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);align-items:start}
+.phones img{width:100%;height:auto;border-radius:clamp(14px,1.8vw,24px);border:4px solid #3d2b23}.phones img:nth-child(2){margin-top:-34px}.phones img:nth-child(3){margin-top:26px}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}.phones{max-width:560px;margin-top:20px}}
+</style>
+<section class="s vigor" id="vigor" data-safe>
+  <div class="in vgrid">
+    <div>
+      <p class="sign">Safe room. <span class="gory">No blood in here, and the beat calms down.</span><span class="tame">Even the beat calms down in here.</span></p>
+      <h2 class="big" style="font-size:clamp(44px,8vw,112px)">Vigor</h2>
+      <p class="lead">An AI-powered mental health tracking system with predictive data analytics, built for a city health office. It’s my capstone, and I’m the only developer.</p>
+      <dl>
+        <div><dt>The app</dt><dd>Clients log moods, write journal entries and take PHQ-9 check-ins. Built in Flutter.</dd></div>
+        <div><dt>The dashboard</dt><dd>Counselors and doctors see who may need follow-up, then handle consultations, referrals and treatment plans. Next.js, TypeScript, Tailwind CSS.</dd></div>
+        <div><dt>The models</dt><dd>Fine-tuned XLM-RoBERTa models read journal entries for emotion and stress. scikit-learn models predict changes in mood and PHQ-9 scores.</dd></div>
+        <div><dt>The locks</dt><dd>Two-factor login, role-based access, and a FastAPI backend in front of the database, so no screen touches client records directly.</dd></div>
+      </dl>
+    </div>
+    <div class="phones"><img src="img/vigor-journal.webp" width="540" height="1083" loading="lazy" alt="Vigor journal screen: a mood slider set to Normal, and an entry that says I feel happy today"><img src="img/vigor-welcome.webp" width="540" height="1083" loading="lazy" alt="Vigor welcome screen with its blue cat mascot, a green heart-shaped leaf on its head"><img src="img/vigor-today.webp" width="540" height="1083" loading="lazy" alt="Vigor home screen with mood, stress and sleep for the day, shown with a sample client"></div>
+  </div>
+</section>
+
+<style>
+.sun{background:#000;color:var(--bone);padding-top:clamp(110px,13vw,190px)}
+.sun .bg{position:absolute;inset:0;background:center 30%/cover no-repeat;opacity:.62;-webkit-mask:linear-gradient(#000 30%,#0000 92%);mask:linear-gradient(#000 30%,#0000 92%)}
+.ring{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.82fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:end}
+.ring>div:first-child{align-self:center}.ring p{max-width:46ch;margin-top:16px;text-shadow:0 0 12px #000}
+#fpic{width:100%;height:auto;aspect-ratio:339/512;object-fit:cover;border:6px solid var(--bone)}
+.moves h3{font:400 clamp(30px,3.6vw,50px)/1 Crisis,Impact,sans-serif;position:relative}
+.moves li{border-top:4px solid var(--bone);padding:10px 0 12px;line-height:1.4;background:#0009}.moves ol{margin-top:14px}
+.moves b{display:block;font-size:20px;font-weight:800;font-stretch:80%}
+.roster{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:clamp(20px,3vw,36px)}
+.roster button{position:relative;padding:0;border:5px solid #000;border-radius:0;background:#000;color:var(--bone);cursor:pointer;font:700 15px/1 Archivo,Arial,sans-serif;font-stretch:70%;outline:3px solid #4b4843;outline-offset:-3px}
+.roster img{width:100%;height:auto;aspect-ratio:1/1.12;object-fit:cover;object-position:50% 14%;filter:grayscale(1) contrast(1.15)}
+.roster span{display:block;padding:7px 2px 8px}
+.roster button:hover img,.roster [aria-pressed=true] img{filter:none}.roster [aria-pressed=true]{background:var(--blood);border-color:var(--blood);outline-color:var(--bone)}
+.roster button:focus-visible{outline:4px solid var(--cyan)}
+@media(max-width:480px){.roster button{font-size:13.5px;font-stretch:62%}}@media(max-width:980px){.ring{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.ring>div:first-child{grid-column:1/-1}.roster{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<section class="s sun drip" id="suntukan">
+  <div class="bg" id="fbg" style="background-image:url(img/b-kanto.webp)"></div>
+  <div class="in">
+    <div class="ring">
+      <div>
+        <h2><img src="img/suntukan.webp" width="1000" height="285" loading="lazy" alt="Suntukan, fists of Manila"></h2>
+        <p>A 3D fighting game set in an old Manila boxing gym at night. Ten original fighters, some of them straight out of Filipino folklore.</p>
+        <p>One or two players, three difficulty levels, combos, throws, sidesteps, and a finishing move for when the screen says “Tapusin siya!”</p>
+        <p class="tags">Unreal Engine 5.6, Blueprints and Python. In development.</p>
+      </div>
+      <img id="fpic" src="img/f-kanto.webp" width="339" height="512" loading="lazy" alt="Portrait of Kanto">
+      <div class="moves" aria-live="polite"><h3 class="gl" id="fname" data-t="Kanto">Kanto</h3><ol id="fmoves"><li><b>Bagsak</b>His fists hit the floor and a wave of fire runs away.</li><li><b>Siklab</b>A burning uppercut for anyone who comes too close.</li><li><b>Ultimate: Pitong Suntok</b>Seven punches, and the last one explodes.</li></ol></div>
+    </div>
+    <div class="roster" id="roster" role="group" aria-label="Choose a fighter to see the moves"></div>
+  </div>
+</section>
+
+<style>
+.drive{padding:0;background:#0c0a14;color:var(--bone)}
+.drive .main{width:100%;height:clamp(300px,54vw,800px);object-fit:cover;object-position:42% 50%}
+.slab{position:relative;z-index:1;background:#000;padding:clamp(24px,3vw,44px) max(5vw,20px)}
+.slab .big{font-size:clamp(38px,6vw,84px)}.slab p{max-width:58ch;margin-top:14px}
+@media(min-width:1000px){.drive .slab{position:absolute;right:0;bottom:var(--strip,20vw);width:min(600px,41%);padding:34px max(5vw,20px) 36px 36px}.drive .slab .big{font-size:clamp(38px,5vw,74px)}}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip img{width:100%;height:auto;aspect-ratio:900/477;object-fit:cover}.strip figcaption{padding:10px 14px 14px;font-weight:700;font-stretch:84%}
+@media(max-width:760px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.strip figure{flex:0 0 82%;scroll-snap-align:start}}
+</style>
+<section class="s drive" id="driving">
+  <img class="main" src="img/drive.webp" width="1525" height="808" loading="lazy" alt="In-game shot: a spiked car on nitro with red wings, racing down a rainy neon street">
+  <div class="slab"><h2 class="big gl" data-t="Driving game">Driving game</h2><p>Night racing through a rainy city. Roam free, race five rivals, or run from the cops and their helicopters. There’s a garage to paint and tune cars, and twelve drivers to pick from.</p><p class="tags">Unreal Engine 5.6, Blueprints and Python. In development, final title to come.</p></div>
+  <div class="strip" id="strip" tabindex="0" role="group" aria-label="More in-game shots"><figure><img src="img/drive-cops.webp" width="900" height="477" loading="lazy" alt="Three wanted stars and a helicopter overhead"><figcaption>Cop chase, three stars in</figcaption></figure><figure><img src="img/drive-smash.webp" width="900" height="477" loading="lazy" alt="Car crashing through street signs with a Smash times two pop-up"><figcaption>Smash combo on the sidewalk</figcaption></figure><figure><img src="img/drive-street.webp" width="900" height="477" loading="lazy" alt="Car parked in front of a cafe and neon shop signs"><figcaption>Rainy storefronts</figcaption></figure><figure><img src="img/drive-city.webp" width="900" height="477" loading="lazy" alt="Car drifting on a wet avenue between towers"><figcaption>Drifting downtown</figcaption></figure></div>
+</section>
+
+<style>
+.quest{background:#9ad0c2;color:#10233f}
+.quest .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.quest .big{font-size:clamp(42px,6.1vw,86px)}
+.nums{display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:24px}.nums b{display:block;font:900 clamp(40px,4.6vw,64px)/.9 Archivo,Arial,sans-serif;font-stretch:66%}
+.gba{border:10px solid #10233f;background:#10233f;font:400 clamp(21px,1.85vw,26px)/1.12 Stamp,"Courier New",monospace}
+.field{position:relative;height:clamp(210px,24vw,300px);background:linear-gradient(#d9f3ff 0 46%,#a9dba0 46% 58%,#93cf8b 58% 74%,#7ec17a 74%);overflow:hidden}
+.field::after{content:"";position:absolute;right:9%;bottom:11%;width:250px;height:52px;border-radius:50%;background:#64a863}
+#slime{position:absolute;z-index:1;right:calc(9% + 29px);bottom:16%;width:192px;height:144px;background:url(img/slime.png) 0 0/768px 144px;image-rendering:pixelated}
+.foe{position:absolute;z-index:1;left:4%;top:9%;background:#fdfbe8;border:4px solid #10233f;padding:8px 14px 11px;min-width:min(236px,48%)}
+.foe i{display:block;height:12px;border:3px solid #10233f;background:#fff;margin-top:6px}.foe i i{border:0;margin:0;height:100%;background:#3aa655;transition:width .4s steps(8)}
+.msg{background:#fdfbe8;padding:16px 18px 18px;border-top:6px solid #10233f;min-height:264px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.ans button,.msg>button{min-height:46px;border:4px solid #10233f;border-radius:0;background:#fff;color:#10233f;font:inherit;padding:6px 12px;text-align:left;cursor:pointer}.ans button:hover,.msg>button:hover{background:#10233f;color:#fff}.msg>button{margin-top:12px}
+.quest small{display:block;margin-top:12px;font-size:15px}
+@media(max-width:900px){.quest .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){#slime{transform:scale(.78);transform-origin:100% 100%;right:4%}.field::after{right:0;width:200px}}
+</style>
+<section class="s quest" id="itquest">
+  <div class="in">
+    <div>
+      <h2 class="big gl" data-t="ITQuest">ITQuest</h2>
+      <p class="lead">An adventure game where every battle is a school question. It covers the science, math and reading that students get stuck on, from Junior High to first-year college.</p>
+      <div class="nums"><p><b>210</b>science and math questions</p><p><b>54</b>reading questions</p><p><b>19</b>mentors to beat</p></div>
+      <p class="tags">Flutter and Dart, for Android. In development.</p>
+    </div>
+    <div>
+      <div class="gba"><div class="field"><div class="foe"><span id="qlv">Math slime, Junior High</span><i><i id="qhp" style="width:100%"></i></i></div><div id="slime" role="img" aria-label="A purple slime with a division sign on its forehead"></div></div><div class="msg" id="qbox" aria-live="polite"></div></div>
+      <small>Three real questions from the game. The slime was drawn for this page.</small>
+    </div>
+  </div>
+</section>
+
+<style>
+.ts{background:#fff;padding-top:0}
+.ts .banner{margin:0 calc(max(5vw,20px)*-1) clamp(32px,5vw,64px);background:#000}.ts .banner img{width:100%;height:clamp(200px,38vw,620px);object-fit:cover}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ts .big,.kjr .big{font-size:clamp(40px,6.1vw,82px)}
+.till{display:grid;grid-template-columns:repeat(3,1fr);border:6px solid #000}.till div{padding:16px 14px 14px;text-align:center;font-weight:700;font-stretch:82%}.till div+div{border-left:6px solid #000}
+.till b{display:block;font:900 clamp(56px,7.4vw,104px)/.9 Archivo,Arial,sans-serif;font-stretch:66%;font-variant-numeric:tabular-nums}
+.till+.btn{width:100%;border-width:6px;margin-top:-6px;background:#000;color:#fff;min-height:62px;font-size:20px}.till+.btn:hover{background:var(--blood)}
+.ts small{display:block;margin-top:12px;font-size:15px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s ts" id="talkshirt">
+  <div class="banner"><img src="img/talkshirt.webp" width="1200" height="630" loading="lazy" alt="Talkshirt, wear your voice. Black and white printed shirts laid out on a rug"></div>
+  <div class="in two">
+    <div>
+      <h2 class="big gl" data-t="TalkShirt">TalkShirt</h2>
+      <p class="lead">The online store, inventory and point of sale for my cousin’s clothing brand, in one app. All three share a single stock count, and every sale locks it first, so the last shirt can’t be sold twice.</p>
+      <p style="margin-top:16px;max-width:56ch">Shoppers can try a shirt on with their camera. Staff scan barcodes at the counter and pack reseller bundles.</p>
+      <p class="tags">Laravel 13, PHP, MySQL and Alpine.js. In development, not open yet.</p>
+    </div>
+    <div>
+      <div class="till" aria-live="polite"><div><b data-n>5</b>Store</div><div><b data-n>5</b>Counter</div><div><b data-n>5</b>Stockroom</div></div>
+      <button class="btn" id="sell">Sell one shirt</button>
+      <small>Demo numbers. Sell the last one and see what happens.</small>
+    </div>
+  </div>
+</section>
+
+<style>
+.kjr{background:var(--bone)}
+.logo{background:#fff;border:6px solid #000;padding:clamp(20px,4vw,52px)}.logo img{width:100%;height:auto}
+.hits{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px;margin-top:22px}.hits i{aspect-ratio:1/1.5;background:#000}.hits .z{background:var(--blood);transform:translateY(-9px)}
+.under{background:#000;color:var(--bone);padding-block:clamp(40px,5vw,72px)}.under h2{font:900 clamp(30px,4vw,54px)/.9 Archivo,Arial,sans-serif;font-stretch:66%;text-transform:uppercase}
+.under ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin-top:22px}.under li{border-top:4px solid var(--bone);padding-top:12px}.under b{display:block;font-size:20px;line-height:1.25}
+@media(max-width:820px){.under ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s kjr" id="kjr">
+  <div class="in two">
+    <div>
+      <h2 class="big gl" data-t="KJR">KJR</h2>
+      <p class="lead">An online store I built for my final project. Shoppers filter products, use coupons, save a wishlist, check out and track orders. The admin panel runs products, orders and a monthly sales report.</p>
+      <p class="tags">Laravel 12, PHP, MySQL and Bootstrap.</p>
+      <p style="margin-top:22px"><a class="btn" href="https://github.com/E-Commerce-Laravel/KJR-E-Commerce-System">Read the code on GitHub</a></p>
+    </div>
+    <div>
+      <div class="logo"><img src="img/kjr.webp" width="720" height="279" loading="lazy" alt="KJR logo, the R turning into a shopping cart"></div>
+      <div class="hits" id="hits" role="img" aria-label="17 commits in a row"></div>
+      <p style="margin-top:10px">17 commits in 16 days, November 20 to December 5, 2025. The red one is titled “sleep time”.</p>
+    </div>
+  </div>
+</section>
+<section class="s under">
+  <div class="in"><h2>Undercard</h2>
+    <ul><li><b>Windows Server firewall lab</b>Rules and network segmentation across several Windows Server 2022 machines, written up in a 12-page report.</li><li><b>Self-grading mock exams</b>HTML quizzes I made to study networking, information security and multimedia.</li><li><b>Barangay Malama map</b>A color-coded SVG map for a barangay project.</li></ul>
+  </div>
+</section>
+
+<style>
+.work{background:#8d8b86 url(img/slab.webp) 50% 0/900px;padding-top:clamp(120px,14vw,210px)}
+.work .lead{background:#000;color:var(--bone);padding:12px 18px;display:inline-block}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin-top:clamp(28px,4vw,52px);align-items:start}
+.tc{position:relative;display:block;background:#e6d3a0 linear-gradient(#0000 0 0);color:#1c1408;padding:20px 22px 26px;text-decoration:none;box-shadow:10px 14px 18px #0007;clip-path:none}
+.tc:nth-child(1){transform:rotate(-1.6deg)}.tc:nth-child(2){transform:rotate(1.1deg) translateY(16px)}.tc:nth-child(3){transform:rotate(-.6deg)}
+.tc header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px solid #9c2a1c;padding-bottom:8px;color:#9c2a1c;font-weight:800;font-stretch:84%}
+.tc h3{font:900 clamp(26px,2.7vw,36px)/.98 Archivo,Arial,sans-serif;font-stretch:72%;margin-top:14px}.tc p{font-weight:600}
+.tc dl{margin-top:16px;border:2px solid #9c2a1c}.tc dl div{display:grid;grid-template-columns:62px 1fr;min-height:66px}.tc dl div+div{border-top:2px solid #9c2a1c}
+.tc dt{display:grid;place-items:center;border-right:2px solid #9c2a1c;color:#9c2a1c;font-weight:800}
+.tc dd{display:flex;align-items:center;padding:0 12px;font:400 37px/1 Stamp,"Courier New",monospace;color:#2d2370;transform:rotate(-2deg)}
+.tc:nth-child(2) dd{transform:rotate(1.6deg) translateX(6px)}
+.tc.open dd{color:#b01214}.tc.open:hover{transform:rotate(0) scale(1.02)}.tc .mark{position:absolute;max-width:none;width:170px;right:-46px;bottom:-54px}
+.train{margin-top:clamp(40px,5vw,72px);background:#000;color:var(--bone);padding:clamp(22px,3vw,44px)}
+.train h3{font:400 clamp(28px,3.6vw,50px)/1 Crisis,Impact,sans-serif}
+.train li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 28px;border-top:4px solid var(--bone);padding:16px 0 4px;margin-top:18px}.train b{font-size:clamp(19px,1.7vw,23px);line-height:1.25;display:block}.train span{font-weight:800;font-stretch:80%;font-size:19px}
+@media(max-width:860px){.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,268px),1fr))}.tc:nth-child(2){transform:rotate(1.1deg)}}@media(max-width:560px){.train li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s work drip b" id="work" data-round="round2">
+  <div class="in">
+    <h2 class="big gl rot" data-t="Round 2">Round 2</h2>
+    <p class="lead">Work experience. Two cards punched in and out, one still blank.</p>
+    <div class="cards">
+      <article class="tc"><header><span>Time card</span><span>Computer shop</span></header><h3>Computer operator</h3><p>Jay’s Cyber Cafe</p><dl><div><dt>In</dt><dd>Oct 2018</dd></div><div><dt>Out</dt><dd>Feb 2019</dd></div></dl><img class="mark gory" src="img/splat3.webp" alt="" loading="lazy"></article>
+      <article class="tc"><header><span>Time card</span><span>Retail</span></header><h3>Sales associate</h3><p>ComWorks Inc.</p><dl><div><dt>In</dt><dd>2021</dd></div><div><dt>Out</dt><dd>2022</dd></div></dl></article>
+      <a class="tc open" id="clockin" href="#contact"><header><span>Time card</span><span>Not punched yet</span></header><h3>Intern</h3><p>Your company</p><dl><div><dt>In</dt><dd>Jan 4, 2027</dd></div><div><dt>Out</dt><dd>486 hours later</dd></div></dl></a>
+    </div>
+    <div class="train"><h3>Training camp</h3><ol>
+      <li><span>Graduating 2027</span><div><b>BS Information Technology</b>Infotech Development Systems Colleges Inc. Dean’s Lister in 2024–2025 and 2025–2026.</div></li>
+      <li><span>2016 to 2019</span><div><b>Economics</b>Ligao Community College.</div></li>
+    </ol></div>
+  </div>
+</section>
+
+<style>
+.stack{background:var(--bone)}
+.bag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(104px,auto);grid-auto-flow:dense;gap:6px;margin-top:clamp(28px,4vw,52px);background:#000;border:6px solid #000}
+.bag li{background:var(--bone);padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:15px;line-height:1.25}
+.bag b{font:800 20px/1.05 Archivo,Arial,sans-serif;font-stretch:78%}
+.bag .n2{grid-column:span 2;background:var(--blood);color:#fff}.bag .n2 b{font-size:clamp(25px,2.7vw,36px);font-stretch:70%;font-weight:900}
+.bag .n3{grid-column:span 2;grid-row:span 2;background:#000;color:var(--bone);border:4px solid var(--bone)}.bag .n3 b{font:400 clamp(25px,2.9vw,41px)/1 Crisis,Impact,sans-serif}
+.also{margin-top:26px;font-size:18px;max-width:75ch}
+@media(max-width:1000px){.bag{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.bag{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(74px,auto)}}
+</style>
+<section class="s stack" id="stack" data-round="round3">
+  <div class="in">
+    <h2 class="big gl rot" data-t="Round 3">Round 3</h2>
+    <p class="lead">The stack. The bigger the block, the more of these projects it’s in.</p>
+    <ul class="bag" id="bag"></ul>
+    <p class="also"><b>Also in the bag:</b> C#, .NET MAUI, Java, C++, Node.js, Windows Server 2022, Windows Defender Firewall, VirtualBox, VS Code, Visual Studio and Android Studio.</p>
+  </div>
+</section>
+
+<style>
+.boss{background:#5b070c;color:var(--bone);padding-top:clamp(120px,14vw,200px)}
+.boss .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(24px,4vw,64px);align-items:center}
+.boss .big{font-size:clamp(44px,8vw,118px)}
+.hp{position:relative;height:46px;border:6px solid #000;background:#000;margin-top:28px;overflow:hidden}.hp i{position:absolute;inset:0;transform-origin:0 0;background:#fff;transition:transform .5s .25s}.hp i+i{background:#e8a800;transition:transform .08s}
+.left{display:flex;justify-content:space-between;gap:16px;font-weight:800;font-size:20px;margin-top:8px;font-variant-numeric:tabular-nums}
+#punch{margin-top:22px;width:100%;max-width:460px;min-height:92px;border-width:6px;font:400 clamp(28px,3.4vw,44px)/1 Crisis,Impact,sans-serif;touch-action:manipulation}
+#punch.beat{background:var(--cyan)}
+.bundy{position:relative;width:min(100%,540px);margin:0 auto;aspect-ratio:1000/1190;user-select:none;-webkit-user-select:none;cursor:pointer;touch-action:manipulation}
+.bundy *{position:absolute;max-width:none;pointer-events:none}
+.bundy .gul{left:12%;width:76%;top:57%;height:25%;background:radial-gradient(#5e070c,#160103 75%)}
+.bundy .eye{left:27%;top:8.4%;width:46%}.bundy .iris{left:39.5%;top:18.9%;width:21%;will-change:transform}
+.lids{left:27%;top:8.4%;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden}.lids i{left:0;width:100%;height:52%;background:linear-gradient(#5f7a6c,#3b4f45);transition:transform .07s}.lids i:first-child{top:0;transform:translateY(-101%);border-bottom:8px solid #22130f}.lids i:last-child{bottom:0;transform:translateY(101%);border-top:8px solid #22130f}
+.wince .lids i{transform:none}.dead .lids i:first-child{transform:translateY(-22%)}
+.bundy .jaw{left:0;top:63.87%;width:100%;transition:transform .11s cubic-bezier(.2,1.6,.5,1)}.bundy .top{left:0;top:0;width:100%}
+.wince .jaw{transform:translateY(5.5%)}.dead .jaw{transform:translateY(15%) rotate(5deg);transition-duration:.5s}
+.pop{position:absolute;z-index:5;font:400 30px/1 Crisis,Impact,sans-serif;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;pointer-events:none;white-space:nowrap;animation:pop .8s ease-out forwards}.pop.ot{color:var(--cyan)}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.5)}15%{transform:translate(-50%,-60%) scale(1.25)}100%{transform:translate(-50%,-210%);opacity:0}}
+.punchcard{position:absolute;z-index:4;width:54px;height:84px;background:repeating-linear-gradient(#e6d3a0 0 10px,#9c2a1c 10px 12px);border:3px solid #e6d3a0;border-top:14px solid #9c2a1c;pointer-events:none;animation:fly 1.5s cubic-bezier(.2,.7,.5,1) forwards}
+@keyframes fly{70%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--a));opacity:0}}
+@media(max-width:860px){.boss .in{grid-template-columns:minmax(0,1fr)}.bundy{order:-1;width:min(100%,380px)}#punch{max-width:none}}
+</style>
+<section class="s boss drip gory" id="boss" data-round="final">
+  <div class="in">
+    <div>
+      <h2 class="big gl rot" data-t="Final boss">Final boss</h2>
+      <p class="lead">My degree needs 486 internship hours, and this punch clock is guarding them. Each punch clocks an 8-hour shift. Land it on the beat for 4 hours of overtime.</p>
+      <div class="hp" role="img" aria-label="Boss health"><i id="hp2"></i><i id="hp1"></i></div>
+      <p class="left"><span id="hrs">486 hours left</span><span id="shf">0 shifts</span></p>
+      <button class="btn" id="punch">Punch in</button>
+    </div>
+    <div class="bundy" id="bundy" aria-hidden="true"><i class="gul"></i><img class="eye" src="img/boss_eye.webp" alt="" loading="lazy"><img class="iris" id="iris" src="img/boss_iris.webp" alt="" loading="lazy"><span class="lids"><i></i><i></i></span><img class="jaw" src="img/boss_jaw.webp" alt="" loading="lazy"><img class="top" src="img/boss_top.webp" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<style>
+.hire{background:var(--blood);color:var(--bone)}
+.hire .mail{display:block;font:900 clamp(25px,5.1vw,74px)/1 Archivo,Arial,sans-serif;font-stretch:62%;letter-spacing:-.01em;margin-top:clamp(24px,3vw,44px);overflow-wrap:anywhere;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.hire .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hire dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin-top:clamp(32px,4vw,60px)}.hire dl div{border-top:6px solid #000;padding-top:12px}.hire dt{font-weight:600}.hire dd{font:800 clamp(20px,1.9vw,27px)/1.15 Archivo,Arial,sans-serif;font-stretch:80%}
+@media(max-width:860px){.hire dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{background:#000;color:var(--bone);padding:26px max(5vw,20px) 34px;font-size:15px}
+.combo{position:fixed;z-index:40;right:4vw;bottom:5vh;text-align:right;font:400 clamp(34px,5.4vw,78px)/.9 Crisis,Impact,sans-serif;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;pointer-events:none;opacity:0;transition:opacity .25s}.combo.on{opacity:1}.combo.hi{bottom:auto;top:76px}.combo small{display:block;font-size:.42em;margin-top:.2em}
+#toast{position:fixed;z-index:45;left:0;top:74px;background:#000;color:var(--bone);border:4px solid var(--bone);border-left:0;padding:14px 22px 14px max(5vw,20px);font-weight:700;transform:translateX(-110%);transition:transform .22s cubic-bezier(.2,1.2,.4,1);max-width:92vw}#toast.on{transform:none}
+</style>
+<section class="s hire" id="contact">
+  <div class="in">
+    <h2 class="big gl rot" data-t="Clock me in">Clock me in</h2>
+    <p class="lead"><span class="gory">The clock is easier to beat with a real team. </span>If you take interns, send me an email.</p>
+    <a class="mail" href="mailto:jeroenelaltamera383@gmail.com">jeroenelaltamera383@gmail.com</a>
+    <div class="row"><button class="btn" id="copy">Copy my email</button><a class="btn" href="https://github.com/Jeroenel-stack">github.com/Jeroenel-stack</a></div>
+    <dl><div><dt>Free from</dt><dd>January 4, 2027</dd></div><div><dt>For</dt><dd>486 hours</dd></div><div><dt>Looking for</dt><dd>Software development internship</dd></div><div><dt>Based in</dt><dd>Ligao City, Albay, Philippines</dd></div></dl>
+  </div>
+</section>
+</main>
+<footer>The beat<span class="gory">, the scratches, the blood and the boss were</span><span class="tame"> and the scratches were</span> all made from scratch for this page. Suntukan and the driving game are still in development.</footer>
+<div class="combo gory" id="combo" aria-hidden="true"><span></span><small></small></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const root=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const mem={get(k,d){try{return localStorage.getItem('jiro-'+k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem('jiro-'+k,v)}catch(e){}}};
+let clean=location.hash==='#clean'||mem.get('blood','on')==='off',safe=false;
+const alive=()=>!clean&&!safe;
+
+/* ---------- data ---------- */
+const FX={"hit1":[0.0,0.34],"hit2":[0.41,0.38],"hit3":[0.86,0.3],"punch1":[1.23,0.61],"punch2":[1.91,0.6],"stamp":[2.58,0.4016],"crowd":[3.0516,2.1723],"crowd2":[5.2939,1.7573],"boom":[7.1212,2.4],"drop":[9.5912,0.5353],"trophy":[10.1965,1.4018],"pick":[11.6683,0.16],"round1":[11.8983,1.7056],"round2":[13.6738,1.4898],"round3":[15.2337,1.7793],"final":[17.083,1.8242],"tapos":[18.9772,1.7981],"punchin":[20.8453,1.429],"jiro":[22.3443,1.3458],"safe":[23.7601,0.9913],"s_ahh":[24.8214,1.5],"s_jiro":[26.3914,0.5905],"s_fresh":[27.052,0.5097]};
+const EV={"loop":42.666667,"beat":0.666667,"s":[0.667,2.0,3.333,4.667,6.0,7.333,8.667,10.0,11.333,12.667,14.0,15.333,16.667,18.0,19.333,20.667,22.0,23.333,24.667,26.0,27.333,28.667,30.0,32.667,34.0,35.333,36.667,38.0,39.333,40.667],"c":[[4.0,0.167,1],[4.167,0.167,-1],[4.333,0.167,1],[4.5,0.167,-1],[4.667,0.12,1],[4.873,0.127,-1],[5.0,0.143,1],[5.195,0.143,1],[9.333,0.12,1],[9.54,0.127,-1],[9.667,0.12,1],[9.873,0.127,-1],[10.0,0.05,1],[10.083,0.05,1],[10.167,0.05,1],[10.25,0.05,1],[10.333,0.05,1],[10.417,0.05,1],[10.5,0.05,1],[10.583,0.05,1],[14.667,0.07,1],[14.757,0.077,1],[14.833,0.07,-1],[14.923,0.077,-1],[15.0,0.07,1],[15.09,0.077,1],[15.167,0.07,-1],[15.257,0.077,-1],[15.333,0.111,1],[15.444,0.111,-1],[15.556,0.111,1],[15.667,0.111,-1],[15.778,0.111,1],[15.889,0.111,-1],[17.333,0.143,1],[17.667,0.143,1],[17.862,0.143,1],[18.0,0.591,1],[18.667,0.222,1],[18.889,0.222,-1],[19.111,0.222,1],[19.333,0.222,-1],[19.556,0.222,1],[19.778,0.222,-1],[20.0,0.07,1],[20.09,0.077,1],[20.167,0.07,-1],[20.257,0.077,-1],[20.333,0.07,1],[20.423,0.077,1],[20.5,0.07,-1],[20.59,0.077,-1],[20.667,0.028,1],[20.708,0.028,1],[20.75,0.028,1],[20.792,0.03,1],[20.862,0.028,-1],[20.903,0.028,-1],[20.945,0.028,-1],[20.987,0.03,-1],[21.0,0.143,1],[21.195,0.143,1],[21.333,0.591,1],[22.0,0.167,1],[22.167,0.167,-1],[22.333,0.167,1],[22.5,0.167,-1],[22.667,0.143,1],[22.862,0.143,1],[23.0,0.591,1],[23.667,0.083,1],[23.75,0.083,-1],[23.833,0.083,1],[23.917,0.083,-1],[24.0,0.14,1],[24.18,0.153,1],[24.333,0.14,-1],[24.513,0.153,-1],[24.667,0.14,1],[24.847,0.153,1],[25.0,0.14,-1],[25.18,0.153,-1],[25.333,0.1,1],[25.499,0.054,1],[25.583,0.05,1],[25.749,0.084,1],[25.916,0.057,1],[25.999,0.054,1],[26.083,0.05,1],[26.166,0.127,1],[26.333,0.06,1],[26.437,0.063,-1],[26.5,0.06,1],[26.603,0.063,-1],[26.667,0.111,1],[26.778,0.111,-1],[26.889,0.111,1],[27.0,0.111,-1],[27.111,0.111,1],[27.222,0.111,-1],[27.333,0.111,1],[27.444,0.111,-1],[27.556,0.111,1],[27.667,0.111,-1],[27.778,0.111,1],[27.889,0.111,-1],[28.0,0.51,1],[28.333,0.333,-1],[28.667,0.028,1],[28.708,0.028,1],[28.75,0.028,1],[28.792,0.03,1],[28.833,0.028,-1],[28.875,0.028,-1],[28.917,0.028,-1],[28.958,0.03,-1],[29.0,0.028,1],[29.042,0.028,1],[29.083,0.028,1],[29.125,0.03,1],[29.167,0.028,-1],[29.208,0.028,-1],[29.25,0.028,-1],[29.292,0.03,-1],[29.333,0.143,1],[29.528,0.143,1],[29.667,0.143,1],[29.862,0.591,1],[30.333,0.083,1],[30.417,0.083,-1],[30.5,0.083,1],[30.583,0.083,-1],[30.667,0.06,1],[30.77,0.063,-1],[30.833,0.06,1],[30.937,0.063,-1],[31.0,0.06,1],[31.103,0.063,-1],[31.167,0.06,1],[31.27,0.063,-1],[31.333,0.035,1],[31.378,0.038,1],[31.417,0.035,-1],[31.462,0.038,-1],[31.5,0.035,1],[31.545,0.038,1],[31.583,0.035,-1],[31.628,0.038,-1],[31.667,0.333,-1],[36.333,0.143,1],[36.667,0.591,1],[41.333,0.07,1],[41.423,0.077,1],[41.5,0.07,-1],[41.59,0.077,-1],[41.667,0.07,1],[41.757,0.077,1],[41.833,0.07,-1],[41.923,0.077,-1],[42.0,0.143,1],[42.195,0.143,1],[42.333,0.333,-1]]};
+const FIGHTERS=[
+['kanto','Kanto','Bagsak','His fists hit the floor and a wave of fire runs away.','Siklab','A burning uppercut for anyone who comes too close.','Pitong Suntok','Seven punches, and the last one explodes.'],
+['tala','Tala','Bulalakaw','A flying kick with the fire of a falling star.','Bituin','She kicks a star at you. Jump over it.','Ulan ng Bituin','Stars fall where you stand. Keep walking.'],
+['kidlat','Kidlat','Boltahe','Throws a ball of lightning. Crouch and it flies over your head.','Kislap','He turns into lightning and goes right through you.','Kulog at Kidlat','Lightning strikes where you stand.'],
+['bakunawa','Bakunawa','Daluyong','Water bursts out of the floor under you.','Sagpang','A bite of the sea serpent, close by.','Lamon Buwan','Two serpents and a wave out of the floor.'],
+['lagim','Lagim','Sakmal','Gone in a cloud of bats, and then she is behind you.','Paniki','Sends her bats. Crouch.','Hatinggabi','Midnight: she hits from all sides, and then from above.'],
+['lakan','Lakan','Sinawali','Burning sticks all around him. Keep your distance.','Hagis','Throws a burning stick, and it comes back.','Ipo-ipo','A storm of fire that pulls you in.'],
+['kapre','Kapre','Usok','Blows burning smoke out of his cigar.','Ugat','Roots shoot out of the floor under you.','Gubat ng Dilim','Roots hold you, and then a whole tree falls on you.'],
+['bakal','Bakal','Silaw','The light of his two headlamps burns right through the gym.','Arangkada','Fire out of his exhaust pipes, and he runs you over.','Hari ng Daan','He pulls the horn, and the king of the road comes.'],
+['multo','Multo','Kaluluwa','Sends a lost soul. Crouch.','Buhok','Her hair grows out of the floor and pulls you to her.','Hiyaw ng Patay','The hands of the dead hold you, and then she screams.'],
+['datu','Datu','Hiwa','A cut of his kampilan that flies. Jump over it.','Kalasag','Runs at you behind his shield, and then he cuts.','Libong Kampilan','Swords shoot out of the floor, and a giant one falls from above.']];
+const QUIZ=[
+['Junior High','The ratio of boys to girls in a class is 2:3. If there are 30 students, how many are girls?',['18','12','20','15'],'2 + 3 = 5 parts, so each part is 6 students. Girls are 3 parts: 3 × 6 = 18.','Count the total number of ratio parts first.'],
+['Senior High STEM','A price is increased by 10% and then the new price is decreased by 10%. How does the final price compare with the original?',['It is 1% lower','It is the same','It is 1% higher','It is 20% lower'],'1.10 × 0.90 = 0.99, so the final price is 99% of the original.','The 10% decrease is taken from a bigger number than the 10% increase was.'],
+['First-year college','A lab measures g as 9.5 m/s² when the accepted value is 9.8 m/s². What is the percent error, to one decimal place?',['3.1%','3.2%','0.3%','96.9%'],'0.3 ÷ 9.8 × 100% is about 3.1%.','Divide the size of the error by the accepted value.']];
+const V='Vigor',S='Suntukan',D='Driving game',I='ITQuest',T='TalkShirt',K='KJR';
+const STACK=[['HTML and CSS',K,T,V],['JavaScript and TypeScript',K,T,V],['Python',V,S,D],['Flutter',V,I],['Dart',V,I],['Unreal Engine 5.6',S,D],['Blueprints',S,D],['Laravel',K,T],['PHP',K,T],['MySQL',K,T],['Next.js',V],['React',V],['Tailwind CSS',V],['Chart.js',V],['FastAPI',V],['Supabase (PostgreSQL)',V],['Firebase',V],['Google Cloud',V],['PyTorch',V],['Hugging Face Transformers',V],['LoRA fine-tuning',V],['scikit-learn',V],['pandas',V],['Alpine.js',T],['Bootstrap',K],['Git and GitHub',K]];
+const CUPS=[['blood','First blood','Click or tap any wall.'],['wicka','Wicka wicka','Scratch the record 12 times.'],['safe','Safe room','Take a breather with Vigor.'],['pick','Know your enemy','Check the moves of three Suntukan fighters.'],['quiz','Honor roll','Beat the math slime.'],['clock','Clocked out','Clear all 486 hours.']];
+
+/* ---------- sound: two loops in step, one-shots, and a sample under your hand ---------- */
+const A={ctx:null,on:false,ready:null,bytes:null,t0:0,p0:0};
+const files=()=>A.bytes||(A.bytes=Promise.all(['beat','cuts','fx'].map(n=>fetch('audio/'+n+'.mp3').then(r=>{if(!r.ok)throw Error(n);return r.arrayBuffer()}))));
+function scr(s,a){ // moves the needle after the hand, plays whatever is under it
+  const b=s.b,n=b.length,w=.0021;
+  for(let k=0;k<a.length;k++){s.v+=(s.t-s.p)*w*w-2*w*s.v;s.p+=s.v;s.g+=((s.h?1:0)-s.g)*.0012;let p=s.p%n;if(p<0)p+=n;const j=p|0,f=p-j,x=b[j],y=b[j+1<n?j+1:0];a[k]=(x+(y-x)*f)*s.g*Math.min(1.35,Math.pow(Math.abs(s.v),.62))}
+}
+const WORK=()=>`${scr.toString()}
+registerProcessor('scr',class extends AudioWorkletProcessor{constructor(){super();this.s={b:null,p:0,t:0,v:0,g:0,h:0};this.port.onmessage=e=>{const m=e.data,s=this.s;if(m.b)s.b=m.b;if(m.s!=null){s.p=s.t=m.s;s.v=0}if(m.h!=null)s.h=m.h;if(m.d)s.t+=m.d}}process(i,o){if(this.s.b){scr(this.s,o[0][0]);if(o[0][1])o[0][1].set(o[0][0])}return true}})`;
+function boot(){return A.ready||(A.ready=(async()=>{
+  const c=A.ctx,dec=x=>new Promise((ok,no)=>c.decodeAudioData(x,ok,no)),[beat,cuts,fx]=await Promise.all((await files()).map(dec));
+  const click=b=>{const d=b.getChannelData(0),r=b.sampleRate;let m=0,at=0;for(let i=0;i<r*.19;i++){const v=Math.abs(d[i]);if(v>m){m=v;at=i}}return at/r-.05027}; // where MP3 decoding put the marker
+  A.beat=beat;A.cuts=cuts;A.fx=fx;A.ob=.5+click(beat);A.oc=.5+click(cuts);A.of=.2+click(fx);
+  A.out=c.createGain();const lim=c.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=6;A.out.connect(lim);lim.connect(c.destination);
+  A.lp=c.createBiquadFilter();A.lp.type='lowpass';A.lp.frequency.value=19000;A.beatG=c.createGain();A.cutG=c.createGain();A.fxG=c.createGain();A.scrG=c.createGain();
+  A.beatG.gain.value=.95;A.cutG.gain.value=1;A.fxG.gain.value=.62;A.scrG.gain.value=.55;
+  A.beatG.connect(A.lp);A.lp.connect(A.out);A.cutG.connect(A.out);A.fxG.connect(A.out);A.scrG.connect(A.out);
+  const r=fx.sampleRate,d=fx.getChannelData(0),gap=new Float32Array(r*.13|0),parts=[];A.sm=[];let n=0;
+  for(const k of['s_ahh','s_jiro','s_fresh']){const a=(FX[k][0]+A.of)*r|0,q=d.slice(a,a+(FX[k][1]*r|0));A.sm.push(n);parts.push(q,gap);n+=q.length+gap.length}
+  const b=new Float32Array(n);let p=0;for(const q of parts){b.set(q,p);p+=q.length}
+  const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=170;hp.connect(A.scrG);
+  try{const u=URL.createObjectURL(new Blob([WORK()],{type:'text/javascript'}));await c.audioWorklet.addModule(u);const w=new AudioWorkletNode(c,'scr',{outputChannelCount:[2]});w.port.postMessage({b});w.connect(hp);A.hand=m=>w.port.postMessage(m)}
+  catch(e){const s={b,p:0,t:0,v:0,g:0,h:0},w=c.createScriptProcessor(512,1,1);w.onaudioprocess=e=>scr(s,e.outputBuffer.getChannelData(0));w.connect(hp);A.keep=w;A.hand=m=>{if(m.s!=null){s.p=s.t=m.s;s.v=0}if(m.h!=null)s.h=m.h;if(m.d)s.t+=m.d}}
+})())}
+function loops(at){const c=A.ctx,t=c.currentTime+.06;A.src=[[A.beat,A.ob,A.beatG],[A.cuts,A.oc,A.cutG]].map(([b,o,g])=>{const s=c.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=o;s.loopEnd=o+EV.loop;s.connect(g);s.start(t,o+at);return s});A.t0=t;A.p0=at}
+const pos=()=>A.on&&A.src?(((A.ctx.currentTime-A.t0+A.p0)%EV.loop)+EV.loop)%EV.loop:-1;
+function fx(n,vol=1,rate=1){if(!A.on||!A.fx)return;const s=A.ctx.createBufferSource(),g=A.ctx.createGain();s.buffer=A.fx;s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(A.fxG);s.start(0,FX[n][0]+A.of,FX[n][1])}
+const ramp=(p,v,t=.25)=>{if(A.ctx&&p){p.cancelScheduledValues(A.ctx.currentTime);p.setTargetAtTime(v,A.ctx.currentTime,t/3)}};
+async function sound(on,save=true){
+  if(save)mem.set('sound',on?'on':'off');
+  A.on=on;label();
+  if(!on){if(A.out)ramp(A.out.gain,0,.12);const old=A.src;A.src=null;setTimeout(()=>old?.forEach(s=>s.stop()),200);if(A.plain)A.plain.pause();return}
+  try{
+    A.ctx||(A.ctx=new(window.AudioContext||window.webkitAudioContext)());A.ctx.resume();await boot();if(!A.on||A.src)return;
+    A.out.gain.cancelScheduledValues(0);A.out.gain.value=.9;fx('drop',.9);loops(EV.loop*15.5/16);mood();
+  }catch(e){A.plain||(A.plain=new Audio('audio/beat.mp3'),A.plain.loop=true,A.plain.volume=.6);A.plain.play().catch(()=>{A.on=false;label()})}
+}
+function label(){const s=$('#snd');s.textContent=A.on?'Sound on':'Sound off';s.setAttribute('aria-pressed',A.on);$('#play').textContent=A.on?'Stop the beat':'Play the beat';$('#top').classList.toggle('playing',A.on)}
+function mood(){if(!A.lp)return;ramp(A.lp.frequency,safe?480:19000,.7);ramp(A.beatG.gain,safe?.75:.95,.7);ramp(A.cutG.gain,safe||deck.hold?0:1,safe?.7:.04)}
+$('#snd').onclick=$('#play').onclick=()=>sound(!A.on);
+const first=e=>{if(e.target.closest?.('#snd,#play,#blood'))return off();if(!A.on&&!clean&&mem.get('sound','on')!=='off')sound(true,false);off()},off=()=>['click','keydown'].forEach(n=>removeEventListener(n,first,true));
+['click','keydown'].forEach(n=>addEventListener(n,first,true));
+const wake=()=>{if(A.on&&A.ctx?.state==='suspended')A.ctx.resume()}; // iPhones only start sound when the finger lifts
+addEventListener('touchend',wake);
+document.addEventListener('visibilitychange',()=>{if(A.ctx&&A.on)document.hidden?A.ctx.suspend():A.ctx.resume()});
+addEventListener('load',()=>setTimeout(()=>files().catch(()=>{}),900));
+
+/* ---------- trophies, combos, toasts ---------- */
+const got=new Set((mem.get('cups','')||'').split(',').filter(Boolean));
+function cups(){$('#cupn').textContent=got.size+'/'+CUPS.length;$('#cuplist').innerHTML=CUPS.map(([k,n,h])=>`<li class="${got.has(k)?'got':''}"><i></i><b>${n}</b><span>${got.has(k)?'Done.':h}</span></li>`).join('')}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+function cup(k){if(clean||got.has(k))return;got.add(k);mem.set('cups',[...got].join());cups();toast(got.size===CUPS.length?'All six trophies. The crowd is yours.':'Trophy: '+CUPS.find(c=>c[0]===k)[1]);fx(got.size===CUPS.length?'crowd':'trophy',.8)}
+$('#cups').onclick=()=>{const b=$('#cupbox');b.hidden=!b.hidden;$('#cups').setAttribute('aria-expanded',!b.hidden)};
+addEventListener('pointerdown',e=>{if(!$('#cupbox').hidden&&!e.target.closest('#cupbox,#cups'))$('#cups').click()});
+const SHOUT=[[4,'Ayos!'],[8,'Lakas!'],[14,'Angas!'],[22,'Malupit!'],[34,'Halimaw!']];
+const cb={n:0,t:0};function combo(){if(!alive())return;clearTimeout(cb.t);cb.n++;cb.t=setTimeout(()=>{cb.n=0;$('#combo').classList.remove('on')},1300);if(cb.n<3)return;const w=[...SHOUT].reverse().find(s=>cb.n>=s[0]);$('#combo').classList.add('on');$('#combo').classList.toggle('hi',boss.on);$('#combo span').textContent=cb.n+' hits';$('#combo small').textContent=w?w[1]:'';if(SHOUT.slice(2).some(s=>s[0]===cb.n))fx(cb.n>20?'crowd':'crowd2',.55)}
+
+/* ---------- glitches ---------- */
+function gl(e){if(RM||clean||safe||!e||e.classList.contains('on'))return;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),350)}
+const seen=new Set(),vis=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.add(e.target);if(e.target.classList.contains('rot')){e.target.classList.remove('rot');setTimeout(()=>gl(e.target),500)}}else seen.delete(e.target)}),{threshold:.35});
+$$('.gl').forEach(e=>vis.observe(e));
+const wall=$('#wall'),tc=$('#tear'),tx=tc.getContext('2d'),wimg=$('#wallimg');let tearing=0;
+function tear(p=1){
+  if(RM||!alive()||tearing||!heroOn||!wimg.complete||!wimg.naturalWidth)return;const W=tc.width,H=tc.height,iw=wimg.naturalWidth,ih=wimg.naturalHeight;tearing=3+(p*2|0);
+  (function f(){tx.clearRect(0,0,W,H);if(tearing--<=0){tearing=0;return}
+    for(let i=0;i<5+p*5;i++){const h=R(.008,.07)*H,y=R(0,H-h),dx=R(-.06,.06)*W*p;tx.drawImage(wimg,0,y/H*ih,iw,h/H*ih,dx,y,W,h);if(i%2){tx.globalAlpha=.5;tx.globalCompositeOperation='multiply';tx.fillStyle=i%4===1?'#00e0ff':'#ff1f34';tx.fillRect(0,y,W,h);tx.globalCompositeOperation='source-over';tx.globalAlpha=1}}
+    setTimeout(f,55)})();
+}
+
+/* ---------- blood on the page ---------- */
+function host(s){return s.querySelector(':scope>.gore')||s.appendChild(Object.assign(document.createElement('div'),{className:'gore'}))}
+function splat(s,x,y,w=R(150,300)){
+  if(!alive())return;const g=host(s),b=g.getBoundingClientRect(),i=new Image();i.src='img/splat'+(Math.random()*8|0)+'.webp';i.alt='';i.className='splat';
+  i.style.cssText=`left:${x-b.left}px;top:${y-b.top}px;width:${w}px;--r:${R(-28,28)}deg;--f:${pick([-1,1])}`;g.append(i);
+  for(let k=R(0,2.6)|0;k>0;k--){const r=document.createElement('i'),rw=R(7,15);r.className='run';r.style.cssText=`left:${x-b.left+R(-.16,.16)*w}px;top:${y-b.top+w*.05}px;--w:${rw}px;--h:${rw*R(5,9)}px;--t:${R(.9,2.4)}s`;g.append(r)}
+  while(g.children.length>70)g.firstChild.remove();
+}
+addEventListener('click',e=>{const s=e.target.closest('.s');if(!s||!alive()||s.dataset.safe!=null||e.target.closest('a,button,.bundy,.gba,input,.strip')||String(getSelection()))return;splat(s,e.clientX,e.clientY);fx(pick(['hit1','hit2','hit3']),.9,R(.88,1.14));cup('blood');combo();const h=[...seen].find(q=>s.contains(q));if(Math.random()<.5)gl(h)});
+
+/* ---------- the record: spins at 33⅓, scratches itself with the DJ, or with you ---------- */
+const deck={el:$('#deck'),img:$('#disc'),a:-.35,w:0,hold:false,last:0,dir:0,n:0,sum:0,k:0},SPIN=2*Math.PI/1.8;
+let heroOn=true,stroke=-1;
+const P={parts:[],runs:[]},gc=$('#gorec'),gx=gc.getContext('2d'),sc=$('#sprayc'),sx=sc.getContext('2d');let G={};
+function size(){const W=wall.clientWidth,H=wall.clientHeight,q=Math.min(1.5,devicePixelRatio||1),p=matchMedia('(max-width:640px)').matches,B=W/H>2.1?3000:2400;for(const c of[gc,sc,tc]){c.width=W*(c===tc?1:q);c.height=H*(c===tc?1:q)}G=p?{W,H,q,cx:W*792/1080,cy:H*716/1190,r:W*346/1080,u:W/1080*1.35}:{W,H,q,cx:W*1912/B,cy:H*452/1270,r:W*424/B,u:W/B};gx.setTransform(q,0,0,q,0,0);sx.setTransform(q,0,0,q,0,0);P.runs=[]}
+new ResizeObserver(size).observe(wall);size();
+function spray(n,dir,pow){if(!alive()||RM)return;for(let i=0;i<n&&P.parts.length<260;i++){const a=Math.PI+R(-.8,.8),s=R(.2,1)*pow*G.W;P.parts.push({x:G.cx+Math.cos(a)*G.r,y:G.cy+Math.sin(a)*G.r,vx:-Math.sin(a)*dir*s-R(0,.6)*s,vy:Math.cos(a)*dir*s,r:G.u*(2+Math.random()**3*15),k:Math.random()*8|0,t:R(.16,.7)})}}
+const drops=Object.assign(new Image(),{src:'img/drops.webp'}),rung=Object.assign(new Image(),{src:'img/run.webp'}),ok=i=>i.complete&&i.naturalWidth;
+function drop(c,p,z,st=1){if(!ok(drops))return;const q=drops.height;c.save();c.translate(p.x,p.y);c.rotate(Math.atan2(p.vy,p.vx));c.scale(st,1);c.drawImage(drops,p.k*q,0,q,q,-z*.48,-z/2,z,z);c.restore()}
+function land(p){drop(gx,p,p.r*4.6,R(1,1.5));if(p.r>G.u*8&&Math.random()<.5)run(p.x,p.y,p.r*.62,R(.05,.26)*G.H)}
+function run(x,y,r,len){if(P.runs.length<26)P.runs.push({x,y,r:Math.max(1.6,r),end:Math.min(G.H+20,y+len),v:R(.06,.24)*G.H,vx:0})}
+function head(c,p){if(!ok(rung))return;const w=p.r*4.4,k=w/rung.width;c.drawImage(rung,0,rung.height-74,rung.width,74,p.x-w/2,p.y-46*k,w,74*k)}
+function paint(dt){
+  sx.clearRect(0,0,G.W,G.H);
+  for(const p of P.parts){p.vy+=1.5*G.W*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt;if(p.t<=0)land(p);else drop(sx,p,p.r*4,1.5+Math.hypot(p.vx,p.vy)/G.W*.9)}
+  P.parts=P.parts.filter(p=>p.t>0&&p.x>-20&&p.y<G.H+20);
+  for(const p of P.runs){const y=p.y;p.vx=clamp(p.vx*.96+R(-.05,.05)*G.u,-.35,.35);p.x+=p.vx;p.y+=p.v*dt*(.3+.7*Math.abs(Math.sin(p.y*.021)));const w=p.r*4.4*(p.w=(p.w||1)*.9994);if(ok(rung))gx.drawImage(rung,0,240,rung.width,4,p.x-w/2,y,w,p.y-y+1.2);head(sx,p)}
+  P.runs=P.runs.filter(p=>p.y<p.end||(head(gx,p),false));
+}
+setInterval(()=>{if(heroOn&&!document.hidden){gx.globalCompositeOperation='destination-out';gx.fillStyle='rgba(0,0,0,.10)';gx.fillRect(0,0,G.W,G.H);gx.globalCompositeOperation='source-over'}},4000);
+const ang=e=>{const b=deck.el.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)};
+function grab(on){deck.hold=on;deck.el.classList.toggle('hold',on);$('#top').classList.toggle('held',on);if(A.hand){if(on)A.hand({s:A.sm[deck.k++%A.sm.length]+400,h:1});else A.hand({h:0})}mood()}
+function move(d){ // d: how far the hand turned the record, in radians
+  deck.a+=d;deck.sum+=d;A.hand?.({d:d/SPIN*(A.ctx?.sampleRate||44100)});const s=Math.sign(d);spray(Math.min(12,Math.abs(d)*55|0),s,1);
+  if(s!==deck.dir&&Math.abs(deck.sum)>.10){deck.dir=s;deck.sum=0;deck.n++;combo();tear(.7);if(deck.n>=12)cup('wicka')}
+}
+deck.el.addEventListener('pointerdown',e=>{e.preventDefault();deck.el.focus({preventScroll:true});deck.el.setPointerCapture(e.pointerId);if(!A.on&&!clean&&mem.get('sound','on')!=='off'){sound(true,false).then(()=>deck.hold&&grab(true));off()}grab(true);deck.last=ang(e)});
+deck.el.addEventListener('pointermove',e=>{if(!deck.hold)return;const a=ang(e);let d=a-deck.last;d=Math.atan2(Math.sin(d),Math.cos(d));deck.last=a;if(d){deck.w=d*60;move(d)}});
+for(const n of['pointerup','pointercancel','lostpointercapture'])deck.el.addEventListener(n,()=>{if(deck.hold)grab(false);wake()});
+let kt;deck.el.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(e.key===' '||e.key==='Enter'){e.preventDefault();sound(!A.on);return}if(!d)return;e.preventDefault();if(!deck.hold)grab(true);let i=0;(function f(){move(d*.105);if(++i<6)requestAnimationFrame(f)})();clearTimeout(kt);kt=setTimeout(()=>grab(false),260)});
+
+/* ---------- one clock for everything that moves ---------- */
+let last=performance.now(),lastSn=-1,nextTear=2.5,lastGl=0;
+new IntersectionObserver(e=>{heroOn=e[0].isIntersecting}).observe(wall);
+const line=$('#line'),prog=()=>line.style.transform=`scaleX(${scrollY/Math.max(1,root.scrollHeight-innerHeight)})`;addEventListener('scroll',prog,{passive:true});prog();
+function tick(now){
+  requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;const p=pos();
+  let s=-1;if(p>=0&&!safe&&!deck.hold){s=EV.c.findIndex(c=>p>=c[0]&&p<c[0]+c[1]);if(s!==stroke&&s>=0){if(heroOn){spray(5,EV.c[s][2],.75);if(Math.random()<.34)tear(.8)}else if(now-lastGl>700&&seen.size){lastGl=now;gl(pick([...seen]))}}}stroke=s;
+  if(p>=0){const n=EV.s.findIndex(t=>t>p);if(n!==lastSn){lastSn=n;if(heroOn&&!clean){const a=Math.PI*R(.72,1.02);run(G.cx+Math.cos(a)*G.r*1.03,G.cy+Math.sin(a)*G.r*1.03,G.u*R(3.5,9),R(.3,1)*G.H)}}}
+  if(heroOn){
+    if(!deck.hold&&!RM){let w=A.on?SPIN:0;if(s>=0){const c=EV.c[s],u=(p-c[0])/c[1];w=c[2]*.62/c[1]*1.57*Math.sin(Math.PI*u)}deck.w+=(w-deck.w)*Math.min(1,dt*(s>=0?34:5));deck.a+=deck.w*dt}
+    deck.img.style.transform=`rotate(${deck.a}rad)`;
+    if(!clean)paint(dt);
+    if(!A.on&&!deck.hold&&(nextTear-=dt)<0){nextTear=R(3.5,7);tear(1)}
+  }
+  boss.tick(now,p);
+}
+
+/* ---------- Suntukan ---------- */
+const looked=new Set(['kanto']);
+$('#roster').innerHTML=FIGHTERS.map(([k,n],i)=>`<button data-i="${i}" aria-pressed="${!i}"><img src="img/f-${k}.webp" alt="" width="339" height="512" loading="lazy"><span>${n}</span></button>`).join('');
+$('#roster').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [k,n,a,b1,c,d,u,v]=FIGHTERS[b.dataset.i];$$('#roster button').forEach(q=>q.setAttribute('aria-pressed',q===b));
+  $('#fpic').src=`img/f-${k}.webp`;$('#fpic').alt='Portrait of '+n;$('#fbg').style.backgroundImage=`url(img/b-${k}.webp)`;const h=$('#fname');h.textContent=h.dataset.t=n;$('#fmoves').innerHTML=[[a,b1],[c,d],['Ultimate: '+u,v]].map(([x,y])=>`<li><b>${x}</b>${y}</li>`).join('');
+  fx('pick',.9);fx(pick(['hit1','hit3']),.5);gl(h);if(!RM&&!clean)$('#fpic').animate([{transform:'translateX(-14px)',filter:'contrast(2) saturate(2)'},{transform:'translateX(9px)'},{transform:'none',filter:'none'}],{duration:190,easing:'steps(3)'});looked.add(k);if(looked.size>=4)cup('pick')};
+
+/* ---------- ITQuest ---------- */
+const quiz={i:0};
+function ask(){const [lv,q,a]=QUIZ[quiz.i],o=a.map((t,i)=>[t,i]).sort(()=>Math.random()-.5);$('#qlv').textContent='Math slime, '+lv;$('#qbox').innerHTML=`<p>${q}</p><div class="ans">${o.map(([t,i])=>`<button data-a="${i}">${t}</button>`).join('')}</div>`}
+const face=n=>$('#slime').style.backgroundPosition=-192*n+'px 0';
+$('#qbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const Q=QUIZ[quiz.i];
+  if(b.dataset.go){if(b.dataset.go==='again'){quiz.i=0;$('#qhp').style.width='100%';face(0)}ask();$('#qbox button')?.focus({preventScroll:true});return}
+  if(b.dataset.a==='0'){quiz.i++;$('#qhp').style.width=100-quiz.i/QUIZ.length*100+'%';face(2);fx('punch2',.7,1.5);fx('hit2',.6);const end=quiz.i===QUIZ.length;if(!RM)$('#slime').animate([{translate:'0'},{translate:'16px'},{translate:'-12px'},{translate:'0'}],{duration:260,easing:'steps(4)'});setTimeout(()=>face(end?3:1),520);
+    $('#qbox').innerHTML=`<p>That’s right! ${Q[3]}</p>${end?'<p style="margin-top:8px">The math slime fainted!</p>':''}<button data-go="${end?'again':'next'}">${end?'Battle again':'Next question'}</button>`;if(end){cup('quiz');fx('crowd2',.5)}}
+  else{fx('pick',.8,.6);b.disabled=true;b.style.opacity=.45;let h=$('#qbox .hint');if(!h){h=document.createElement('p');h.className='hint';h.style.marginTop='12px';$('#qbox').append(h)}h.textContent='Not quite. Hint: '+Q[4]}};
+ask();
+
+/* ---------- TalkShirt, KJR, stack ---------- */
+let left=5;$('#sell').onclick=()=>{if(!left){left=5;$('#sell').textContent='Sell one shirt'}else{left--;fx('stamp',.9);if(!left)$('#sell').textContent='Sold out everywhere. Restock'}$$('[data-n]').forEach(b=>{b.textContent=left;if(!RM)b.animate([{transform:'translateY(-14px)'},{transform:'none'}],{duration:130,easing:'steps(3)'})})};
+$('#hits').innerHTML=Array.from({length:17},(_,i)=>`<i class="${i===4?'z':''}"></i>`).join('');
+$('#bag').innerHTML=STACK.map(([n,...p])=>`<li class="n${p.length}"><b>${n}</b><span>${p.join(', ')}</span></li>`).join('');
+$('#clockin').addEventListener('click',()=>fx('stamp',1));
+
+/* ---------- final boss ---------- */
+const boss={hp:486,n:0,ko:false,el:$('#bundy'),b:-1,on:false,mx:0,my:0,
+  tick(now,p){if(!this.on)return;const t=p>=0?p:now/1000,b=Math.floor(t/EV.beat);if(b!==this.b){this.b=b;if(!this.ko){const q=$('#punch');q.classList.add('beat');setTimeout(()=>q.classList.remove('beat'),130);if(!RM)$('#iris').animate([{scale:1.1},{scale:1}],240)}}},
+  beat(){const p=pos(),t=p>=0?p-(A.ctx.outputLatency||.03):performance.now()/1000,d=((t%EV.beat)+EV.beat)%EV.beat;return Math.min(d,EV.beat-d)<.125},
+  draw(){$('#hp1').style.transform=$('#hp2').style.transform=`scaleX(${this.hp/486})`;$('#hrs').textContent=this.hp?this.hp+(this.hp===1?' hour left':' hours left'):'0 hours left';$('#shf').textContent=this.n+(this.n===1?' shift':' shifts')},
+  hit(x,y){
+    if(this.ko){this.hp=486;this.n=0;this.ko=false;this.el.classList.remove('dead');$('#punch').textContent='Punch in';this.draw();return}
+    const ot=this.beat(),s=$('#boss'),r=this.el.getBoundingClientRect();x??=r.left+r.width*R(.2,.8);y??=r.top+r.height*R(.15,.8);
+    this.n++;this.hp=Math.max(0,this.hp-(ot?12:8));this.draw();splat(s,x,y,R(130,260));fx(pick(['punch1','punch2']),.95,R(.9,1.12));fx(pick(['hit1','hit2','hit3']),.6);if(ot)fx('stamp',.7);combo();
+    const g=s.getBoundingClientRect(),o=document.createElement('b');o.className='pop'+(ot?' ot':'');o.textContent=ot?'OT! −12 h':'−8 h';o.style.cssText=`left:${clamp(x-g.left,100,g.width-100)}px;top:${y-g.top}px`;s.append(o);setTimeout(()=>o.remove(),800);
+    this.el.classList.add('wince');clearTimeout(this.w);this.w=setTimeout(()=>this.el.classList.remove('wince'),130);
+    if(!RM)this.el.animate([{transform:`translate(${R(-16,16)}px,${R(-10,10)}px) rotate(${R(-2.4,2.4)}deg)`},{transform:`translate(${R(-8,8)}px,${R(-5,5)}px)`},{transform:'none'}],{duration:170,easing:'steps(4)'});
+    if(!this.hp)this.end(s,r,g)},
+  end(s,r,g){this.ko=true;this.el.classList.add('dead');$('#punch').textContent='Go again';$('#hrs').textContent='Tapos! All 486 hours cleared';fx('boom',1);fx('tapos',.95);setTimeout(()=>fx('crowd',.9),350);cup('clock');
+    for(let i=0;i<9;i++)setTimeout(()=>splat(s,r.left+R(0,r.width),r.top+R(0,r.height),R(220,430)),i*55);
+    if(!RM)for(let i=0;i<22;i++){const c=document.createElement('i');c.className='punchcard';c.style.cssText=`left:${r.left-g.left+r.width/2-27}px;top:${r.top-g.top+r.height*.62}px;--x:${R(-420,420)}px;--y:${R(-380,320)}px;--a:${R(-720,720)}deg;animation-delay:${R(0,.18)}s`;s.append(c);setTimeout(()=>c.remove(),1800)}}
+};
+$('#punch').onclick=()=>boss.hit();$('#bundy').onclick=e=>boss.hit(e.clientX,e.clientY);
+new IntersectionObserver(e=>boss.on=e[0].isIntersecting&&!clean).observe($('#boss'));
+addEventListener('pointermove',e=>{if(!boss.on||boss.ko)return;const r=boss.el.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height*.277,l=Math.hypot(dx,dy)||1,m=Math.min(1,l/260)*r.width*.082;$('#iris').style.transform=`translate(${dx/l*m}px,${dy/l*m}px)`},{passive:true});
+
+/* ---------- rounds, safe room, blood switch ---------- */
+const called=new Set();
+new IntersectionObserver((es)=>es.forEach(e=>{const n=e.target.dataset.round;if(e.isIntersecting&&A.on&&!clean&&!called.has(n)){called.add(n);fx(n,.85)}}),{rootMargin:'-42% 0px -42% 0px'}).observe($('[data-round=round1]'));
+const ro=new IntersectionObserver(es=>es.forEach(e=>{const n=e.target.dataset.round;if(e.isIntersecting&&A.on&&!clean&&!called.has(n)){called.add(n);fx(n,.85)}}),{rootMargin:'-42% 0px -42% 0px'});$$('[data-round]').slice(1).forEach(s=>ro.observe(s));
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v===safe)return;safe=v;mood();if(v){$('#combo').classList.remove('on');if(!clean){fx('safe',.8);cup('safe')}}},{rootMargin:'-46% 0px -46% 0px'}).observe($('#vigor'));
+function blood(){root.classList.toggle('clean',clean);const w=$$('#wall source');w[0].srcset=clean?'img/wall_pc.webp':'img/wall_p.webp';w[1].srcset=clean?'img/wall_wc.webp':'img/wall_w.webp';wimg.src=clean?'img/wall_c.webp':'img/wall.webp';deck.img.src=clean?'img/disc_c.webp':'img/disc.webp';const b=$('#blood');b.textContent=clean?'Blood off':'Blood on';b.setAttribute('aria-pressed',!clean);if(clean){$('#cupbox').hidden=true;$$('.gore').forEach(g=>g.replaceChildren());gx.clearRect(0,0,G.W,G.H);sx.clearRect(0,0,G.W,G.H);P.parts=[];P.runs=[]}}
+$('#blood').onclick=()=>{clean=!clean;mem.set('blood',clean?'off':'on');if(clean)location.hash='clean';else if(location.hash==='#clean')location.hash='top';blood();if(!clean){fx('hit2',1);toast('Blood on')}else toast('Blood off. Share this version as jeroenel-stack.github.io/clean')};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('jeroenelaltamera383@gmail.com');$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Select the address above to copy it'}setTimeout(()=>$('#copy').textContent='Copy my email',2600)};
+const stripH=()=>$('#driving').style.setProperty('--strip',$('#strip').offsetHeight+'px');new ResizeObserver(stripH).observe($('#strip'));stripH();
+addEventListener('hashchange',()=>{if(location.hash==='#clean'&&!clean){clean=true;blood()}});
+if(clean)blood();cups();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
